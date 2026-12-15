@@ -1,3 +1,5 @@
+import {DASHBOARD_HTML} from './dashboard';
+
 interface Env {
   DB: D1Database;
 }
@@ -96,6 +98,16 @@ function jsonResponse(
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+
+    if (request.method === 'GET' && (url.pathname === '/' || url.pathname === '')) {
+      return new Response(DASHBOARD_HTML, {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/html; charset=utf-8',
+          'Cache-Control': 'public, max-age=300',
+        },
+      });
+    }
 
     if (request.method === 'POST' && url.pathname === '/v1/report') {
       // Reject cross-origin browser fetch/XHR attempts.
