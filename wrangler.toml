@@ -1,0 +1,8 @@
+name = "vulcanium"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "vulcanium-telemetry"
+database_id = "47008e85-bc98-460d-b275-09f2e2345a64"
